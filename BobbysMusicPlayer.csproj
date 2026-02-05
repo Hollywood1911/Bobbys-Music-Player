@@ -37,6 +37,7 @@
   <ItemGroup>
     <Compile Include="ConfigurationManagerAttributes.cs" />
     <Compile Include="Patches\CombatMusicPatch.cs" />
+    <Compile Include="Patches\HeadsetPatch.cs" />
     <Compile Include="Patches\OnGameWorldDisposePatch.cs" />
     <Compile Include="Patches\OnGameWorldStartPatch.cs" />
     <Compile Include="Patches\UISoundsPatch.cs" />
