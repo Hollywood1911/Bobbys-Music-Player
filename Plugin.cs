@@ -20,7 +20,8 @@ using HeadsetClass = HeadphonesItemClass;
 
 namespace BobbysMusicPlayer
 {
-    [BepInPlugin("BobbyRenzobbi.MusicPlayer", "BobbysMusicPlayer", "1.2.4")]
+    [BepInPlugin("BobbyRenzobbi.MusicPlayer", "BobbysMusicPlayer", "1.3.0")]
+    [BepInDependency("com.bepis.bepinex.configurationmanager", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         public static bool InRaid { get; set; } = false;
@@ -132,23 +133,38 @@ namespace BobbysMusicPlayer
             return audioclip;
         }
         private static string mapSpecificDir = AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\map_specific_soundtrack";
+        private static string[] GetFilesIfDirectoryExists(string directory)
+        {
+            return Directory.Exists(directory) ? Directory.GetFiles(directory) : Array.Empty<string>();
+        }
+
+        private static void AddFilesIfDirectoryExists(List<string> destination, string directory)
+        {
+            if (!Directory.Exists(directory))
+            {
+                return;
+            }
+
+            destination.AddRange(Directory.GetFiles(directory));
+        }
+
         internal static List<AudioClip> ambientTrackArray = new List<AudioClip>();
         internal static ManualLogSource LogSource;
         private static List<string> defaultTrackList = new List<string>();
         private static Dictionary<string, string[]> mapDictionary = new Dictionary<string, string[]>
         {
-            ["RezervBase"] = Directory.GetFiles(mapSpecificDir + "\\reserve"),
-            ["bigmap"] = Directory.GetFiles(mapSpecificDir + "\\customs"),
-            ["factory4_night"] = Directory.GetFiles(mapSpecificDir + "\\factory"),
-            ["factory4_day"] = Directory.GetFiles(mapSpecificDir + "\\factory"),
-            ["Interchange"] = Directory.GetFiles(mapSpecificDir + "\\interchange"),
-            ["laboratory"] = Directory.GetFiles(mapSpecificDir + "\\labs"),
-            ["Shoreline"] = Directory.GetFiles(mapSpecificDir + "\\shoreline"),
-            ["Sandbox"] = Directory.GetFiles(mapSpecificDir + "\\ground_zero"),
-            ["Sandbox_high"] = Directory.GetFiles(mapSpecificDir + "\\ground_zero"),
-            ["Woods"] = Directory.GetFiles(mapSpecificDir + "\\woods"),
-            ["Lighthouse"] = Directory.GetFiles(mapSpecificDir + "\\lighthouse"),
-            ["TarkovStreets"] = Directory.GetFiles(mapSpecificDir + "\\streets")
+            ["RezervBase"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\reserve"),
+            ["bigmap"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\customs"),
+            ["factory4_night"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\factory"),
+            ["factory4_day"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\factory"),
+            ["Interchange"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\interchange"),
+            ["laboratory"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\labs"),
+            ["Shoreline"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\shoreline"),
+            ["Sandbox"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\ground_zero"),
+            ["Sandbox_high"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\ground_zero"),
+            ["Woods"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\woods"),
+            ["Lighthouse"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\lighthouse"),
+            ["TarkovStreets"] = GetFilesIfDirectoryExists(mapSpecificDir + "\\streets")
 
         };
         private static Dictionary<EnvironmentType, float> environmentDict = new Dictionary<EnvironmentType, float>();
@@ -174,27 +190,27 @@ namespace BobbysMusicPlayer
 
             #region LoadAudioPaths
             
-            MenuMusicPatch.menuTrackList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\CustomMenuMusic\\sounds"));
+            AddFilesIfDirectoryExists(MenuMusicPatch.menuTrackList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\CustomMenuMusic\\sounds");
             //This if statement exists just in case some people install outdated music packs by mistake
             if (MenuMusicPatch.menuTrackList.IsNullOrEmpty() && Directory.Exists(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\CustomMenuMusic\\sounds"))
             {
-                MenuMusicPatch.menuTrackList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\CustomMenuMusic\\sounds"));
+                AddFilesIfDirectoryExists(MenuMusicPatch.menuTrackList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\CustomMenuMusic\\sounds");
             }
-            defaultTrackList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\default_soundtrack"));
+            AddFilesIfDirectoryExists(defaultTrackList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\default_soundtrack");
             if (defaultTrackList.IsNullOrEmpty() && Directory.Exists(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\Soundtrack\\sounds"))
             {
-                defaultTrackList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\Soundtrack\\sounds"));
+                AddFilesIfDirectoryExists(defaultTrackList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\Soundtrack\\sounds");
             }
-            combatMusicTrackList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\combat_music"));
-            spawnTrackList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\spawn_music"));
-            RaidEndMusicPatch.deathMusicList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\DeathMusic"));
-            RaidEndMusicPatch.extractMusicList.AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\ExtractMusic"));
+            AddFilesIfDirectoryExists(combatMusicTrackList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\combat_music");
+            AddFilesIfDirectoryExists(spawnTrackList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\Soundtrack\\spawn_music");
+            AddFilesIfDirectoryExists(RaidEndMusicPatch.deathMusicList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\DeathMusic");
+            AddFilesIfDirectoryExists(RaidEndMusicPatch.extractMusicList, AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\ExtractMusic");
             int counter = 0;
             foreach (var dir in UISoundsPatch.uiSoundsDir)
             {
                 // Each element of uiSounds is a List of strings so that users can add as few or as many sounds as they want to a given folder
                 UISoundsPatch.uiSounds[counter] = new List<string>();
-                UISoundsPatch.uiSounds[counter].AddRange(Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\UISounds\\" + dir));
+                AddFilesIfDirectoryExists(UISoundsPatch.uiSounds[counter], AppDomain.CurrentDomain.BaseDirectory + "\\BepInEx\\plugins\\BobbysMusicPlayer\\UISounds\\" + dir);
                 counter++;
             }
             
@@ -261,6 +277,7 @@ namespace BobbysMusicPlayer
             new StopMenuMusicPatch().Enable();
             new OnGameWorldStartPatch().Enable();
             new OnGameWorldDisposePatch().Enable();
+            new HeadsetPatch().Enable();
             MenuMusicPatch.LoadAudioClips();
             UISoundsPatch.LoadUIClips();
             

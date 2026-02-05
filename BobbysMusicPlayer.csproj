@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>BobbysMusicPlayer</RootNamespace>
     <AssemblyName>BobbysMusicPlayer</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <LangVersion>latest</LangVersion>
@@ -37,6 +37,7 @@
   <ItemGroup>
     <Compile Include="ConfigurationManagerAttributes.cs" />
     <Compile Include="Patches\CombatMusicPatch.cs" />
+    <Compile Include="Patches\HeadsetPatch.cs" />
     <Compile Include="Patches\OnGameWorldDisposePatch.cs" />
     <Compile Include="Patches\OnGameWorldStartPatch.cs" />
     <Compile Include="Patches\UISoundsPatch.cs" />
@@ -59,12 +60,12 @@
     <Reference Include="Comfort">
       <HintPath>Dependencies\Comfort.dll</HintPath>
     </Reference>
-    <Reference Include="spt-reflection">
-      <HintPath>Dependencies\spt-reflection.dll</HintPath>
+    <Reference Include="SPT.Reflection">
+      <HintPath>Dependencies\SPT.Reflection.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="Unity.TextMeshPro">
-      <HintPath>.Dependencies\Unity.TextMeshPro.dll</HintPath>
+      <HintPath>Dependencies\Unity.TextMeshPro.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine">
       <HintPath>Dependencies\UnityEngine.dll</HintPath>
